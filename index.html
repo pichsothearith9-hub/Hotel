@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline Suites Hotel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link rel="shortcut icon" href="https://i.pinimg.com/1200x/e6/78/a5/e678a5c9a0ab3c0e9b420888f8426171.jpg" type="image/x-icon">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8fafc;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+        .btn-gold {
+            background: #D4AF37;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-weight: 700;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .1);
+            transition: .3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .room-card img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .price {
+            color: #D4AF37;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-box {
+            padding: 30px;
+            border-radius: 20px;
+            background: white;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+        }
+
+        .review-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        footer {
+            background: #020617;
+            color: white;
+            padding: 50px 0;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card {
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+            padding: 10px;
+        }
+
+        .menu h1 {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .menu p {
+            text-align: center;
+            font-weight: 300;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .menu p {
+            transition: all 0.3s ease;
+        }
+
+        .menu:hover p {
+            color: rgb(232, 16, 16);
+        }
+
+        .footer {
+            background: #111827;
+            color: #fff;
+            padding: 60px 10%;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #d1d5db;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #fbbf24;
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+        .box{
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="hero">
+
+        <!-- Replace hotel.mp4 with your video -->
+        <video autoplay muted loop playsinline>
+            <source src="./img/Luxury Hotel Video Reel 2023.mp4" type="video/mp4">
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Welcome Hotel In Cambodia</h1>
+            <p>Experience Cambodia's Finest Hospitality</p>
+
+            <a href="#rooms" class="btn btn-gold mt-3">
+                Booking Now
+            </a>
+        </div>
+
+    </section>
+    <div class="container mt-n5">
+
+        <div class="card shadow-lg border-0 rounded-4 p-4">
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <input type="date" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <input type="date" class="form-control">
+                </div>
+
+                <div class="col-md-3">
+                    <select class="form-select">
+                        <option>1 Guest</option>
+                        <option>2 Guests</option>
+                        <option>3 Guests</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <button class="btn btn-gold w-100">
+                        Check Availability
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h2>150+</h2>
+                        <p>Luxury Rooms</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h2>25K+</h2>
+                        <p>Happy Guests</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h2>35K+</h2>
+                        <p>Guest Rating</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="stat-box">
+                        <h2>40+</h2>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section id="rooms" class="py-5">
+
+        <div class="container">
+
+            <h2 class="text-center mb-5">
+                Luxury Rooms
+            </h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="room-card">
+
+                        <img
+                            src="https://pix10.agoda.net/hotelImages/339/339962/339962_16082911490045875909.jpg?ca=6&ce=1&s=702x392">
+
+                        <div class="p-4">
+
+                            <h4>Siemreab Hotel</h4>
+
+                            <p>Elegant city-view accommodation.</p>
+                            <p>Welcome to our luxury hotel, where comfort, elegance, and exceptional service come
+                                together to create an unforgettable
+                                experience. Located in a beautiful destination, our hotel offers modern accommodations
+                                designed to meet the needs of
+                                both leisure and business travelers. From stylish rooms and premium amenities to
+                                breathtaking views, every detail has
+                                been carefully crafted to ensure your stay is relaxing and enjoyable.</p>
+                            <div class="price">$120</div>
+                            <a href="./For Project/Sieamreab hotel.html">
+                            <button class="btn btn-gold w-100 mt-3">
+                                View Now
+                            </button>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="room-card">
+
+                        <img
+                            src="https://pix10.agoda.net/hotelImages/82627767/0/55f9b6bf797a7625941613f0379c90bf.jpg?ce=3&s=702x392">
+
+                        <div class="p-4">
+
+                            <h4>KohKong Hotel</h4>
+
+                            <p>Private lounge and luxury comfort.</p>
+                            <p>Our hotel features a variety of world-class facilities, including spacious guest rooms,
+                                fine dining restaurants, a
+                                swimming pool, a fitness center, and professional meeting spaces. Whether you are
+                                visiting for a family vacation, a
+                                romantic getaway, or a business trip, our dedicated team is committed to providing
+                                personalized service and hospitality
+                                that exceeds expectations.</p>
+                            <div class="price">$250</div>
+                                <a href="./For Project/kohkonghotel.html">
+                            <button class="btn btn-gold w-100 mt-3">
+                                View Now
+                            </button>
+                                </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="col-md-4">
+                    <div class="room-card">
+                        <img
+                            src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/de/10/76/nestled-in-the-heart.jpg?w=1200&h=-1&s=1">
+                        <div class="p-4">
+                            <h4>Komport Hotel</h4>
+                            <p>Private pool and premium service.</p>
+                            <p>At our hotel, we believe that every guest deserves a memorable stay. We strive to create
+                                a warm and welcoming atmosphere
+                                where comfort meets luxury. From the moment you arrive until your departure, you can
+                                expect outstanding service,
+                                attention to detail, and an experience that will make you want to return again and
+                                again.</p>
+                            <div class="price">$500</div>
+                            <a href="./For Project/komporthotel.html">
+                                <button class="btn btn-gold w-100 mt-3">
+                                    View Now
+                                </button>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section class="py-5 bg-light">
+
+        <div class="container">
+
+            <h2 style="font-weight: 800; font-size: 40px;">
+                CHOOSE YOUR ORDER
+            </h2>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="review-card">
+                        ⭐⭐⭐⭐⭐
+                        <p class="mt-3">
+                            Amazing service and beautiful rooms.
+                        </p>
+                        <strong>John Smith</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="review-card">
+                        ⭐⭐⭐⭐⭐
+                        <p class="mt-3">
+                            One of the best hotels I've visited.
+                        </p>
+                        <strong>Sophia Lee</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="review-card">
+                        ⭐⭐⭐⭐⭐
+                        <p class="mt-3">
+                            Excellent hospitality and luxury.
+                        </p>
+                        <strong>Michael Brown</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section class="py-5 bg-light">
+
+        <div class="container">
+
+            <h2 class="text-center mb-5 fw-bold">
+                Find Us
+            </h2>
+
+            <div class="row g-4">
+
+                <!-- Siem Reap -->
+                <div class="col-md-4">
+                    <div class="card shadow border-0 rounded-4 h-100">
+                        <iframe style="width: 100%; border-radius: 20px;"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30812.132972345058!2d103.83156581163479!3d13.360004067483636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x311019d45c1bc44d%3A0x1f923cad51dcddfe!2sThe%20Villa%20By%20Metta!5e1!3m2!1sen!2skh!4v1780768426977!5m2!1sen!2skh"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="card-body text-center">
+                            <h4>SiemReap</h4>
+                            <p>Luxury Hotel near Angkor Wat.</p>
+                            <a href="#" class="btn btn-gold">
+                                View Location
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Kampot -->
+                <div class="col-md-4">
+                    <div class="card shadow border-0 rounded-4 h-100">
+                        <iframe style="width: 100%; border-radius: 20px;"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d249015.94306204014!2d103.94717608574156!3d10.617359672429652!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31083661ad775b29%3A0xc320f9b76a6fa331!2sKampot%20View%20Boutique!5e1!3m2!1sen!2skh!4v1780768526341!5m2!1sen!2skh"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div class="card-body text-center">
+                            <h4>Kampot</h4>
+                            <p>Beautiful riverside resort experience.</p>
+                            <a href="#" class="btn btn-gold">
+                                View Location
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Koh Kong -->
+                <div class="col-md-4">
+                    <div class="card shadow border-0 rounded-4 h-100">
+
+                        <iframe style="width: 100%; border-radius: 20px;"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124104.90721949455!2d102.97198489726559!3d11.5650464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31066d123ea148b1%3A0x48c9589a762e8469!2sKOH%20ANDET%20ECO%20RESORT%20-%20Deluxe%20Double%20Room!5e1!3m2!1sen!2skh!4v1780768598821!5m2!1sen!2skh"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                        <div class="card-body text-center">
+                            <h4>KohKong</h4>
+                            <p>Ocean view luxury accommodation.</p>
+                            <a href="#" class="btn btn-gold">
+                                View Location
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <footer>
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-4">
+                    <h4>Skyline Suites</h4>
+                    <p>Luxury Hotel & Resort</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h4>Quick Links</h4>
+                    <p>Rooms</p>
+                    <p>Booking</p>
+                    <p>Contact</p>
+                </div>
+
+                <div class="col-md-4">
+                    <h4>Contact</h4>
+                    <p>+855 979 155 789</p>
+                    <p>Pichsothearith9@gmail.com</p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+                © 2026 Skyline Suites Hotel
+            </div>
+
+        </div>
+    </footer>
+    <section>
+        <footer class="footer">
+            <div class="footer-container">
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <a href="#">Facebook</a>
+                    <a href="#">YouTube</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Telegram</a>
+                    <a href="#">Twitter</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Location</h3>
+                    <a href="#">Siem Reap</a>
+                    <a href="#">Koh Kong</a>
+                    <a href="#">Kampot</a>
+                    <a href="#">Kampong Som</a>
+                    <a href="#">Preah Sihanouk</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Product</h3>
+                    <a href="#">Hotel</a>
+                    <a href="#">Apartment</a>
+                    <a href="#">Condo</a>
+                    <a href="#">Resort</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Payment</h3>
+                    <a href="#">Acleda</a>
+                    <a href="#">ABA Bank</a>
+                    <a href="#">Amret</a>
+                    <a href="#">Canadia Bank</a>
+                </div>
+                <div class="box">
+                <img style="display: flex; width: 200px; height: 200px;" src="./img/photo_2026-06-07_12-13-19-removebg-preview.png" alt="">
+            </div>
+            </div>
+            
+            <div class="footer-bottom">
+                © 2026 Luxury Hotel. All Rights Reserved.
+            </div>
+        </footer>
+    </section>
+</body>
+
+</html>
